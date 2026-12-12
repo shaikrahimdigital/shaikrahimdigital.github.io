@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abodix Property Operating System</title>
+<meta name="description" content="Abodix is a property operating system that connects intent, discovery, qualification, engagement, scheduling, and close in one role-aware operating model.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Abodix?","acceptedAnswer":{"@type":"Answer","text":"Abodix is a property operating system that connects intent, discovery, qualification, engagement, scheduling, and close in one role-aware operating model."}},
+{"@type":"Question","name":"Who is Abodix built for?","acceptedAnswer":{"@type":"Answer","text":"Abodix supports property teams, agents, buyers, sellers, vendors, and operators who need a shared view of opportunities, relationships, workflows, and outcomes."}},
+{"@type":"Question","name":"Can Abodix work with existing systems?","acceptedAnswer":{"@type":"Answer","text":"Yes. Abodix is designed around APIs, integrations, workflow orchestration, and structured master data so teams can connect existing systems without losing operational context."}},
+{"@type":"Question","name":"Does Abodix use AI autonomously?","acceptedAnswer":{"@type":"Answer","text":"AI is assistive by design. Abodix can surface recommendations and insights while permissions, workflows, and human review keep decisions accountable."}},
+{"@type":"Question","name":"How does access and security work?","acceptedAnswer":{"@type":"Answer","text":"Tenant-aware JWT authentication, role and permission controls, audit capabilities, and workflow boundaries protect operational data across the platform."}},
+{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Use the sign-in entry point to access the current Abodix environment, or contact the team to discuss the right operating model for your property workflow."}}
+]}
+</script>
+<style>
+:root{
+  --teal:#0a8a9a; --teal-d:#07707e; --teal-l:#e6f5f7; --navy:#0e2a43; --ink:#1d3349;
+  --muted:#5b6f82; --line:#dbe6ec; --bg:#f4f9fb; --white:#fff;
+  --c1:#0a8a9a; --c2:#3aaa5a; --c3:#f5b800; --c4:#f26b21; --c5:#e5322d; --c6:#6a44b8; --c7:#2c63c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+h1,h2,h3{color:var(--navy);line-height:1.15;letter-spacing:-.01em}
+h2{font-size:30px;font-weight:800;margin-top:8px}
+.sec-head{max-width:720px}
+.sec-head.center{margin:0 auto;text-align:center}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:15px}
+section{padding:62px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;border-radius:7px;padding:12px 22px;border:1.5px solid var(--teal);transition:.2s;cursor:pointer}
+.btn-p{background:var(--teal);color:#fff}
+.btn-p:hover{background:var(--teal-d)}
+.btn-o{background:#fff;color:var(--teal)}
+.btn-o:hover{background:var(--teal-l)}
+.btn-w{background:#fff;color:var(--navy);border-color:#fff}
+.btn-sm{padding:10px 20px;font-size:13px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:28px;color:var(--navy);letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.logo small{display:none}
+nav.links{display:flex;gap:2px;align-items:center}
+nav.links a{font-size:13px;font-weight:600;color:var(--ink);padding:8px 11px;border-radius:6px}
+nav.links a:hover{background:var(--teal-l);color:var(--teal)}
+.nav-cta{display:flex;align-items:center;gap:8px}
+.signin{font-size:13px;font-weight:600;padding:9px 14px;border-radius:6px}
+.signin:hover{background:var(--teal-l)}
+.burger{display:none;background:none;border:0;font-size:24px;color:var(--navy);cursor:pointer}
+.mobile{display:none;border-top:1px solid var(--line);background:#fff;padding:12px 28px 18px}
+.mobile a{display:block;padding:10px 0;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile.open{display:block}
+
+/* hero */
+.hero{padding:112px 0 56px;background:radial-gradient(1000px 500px at 85% 10%,#e3f3f6 0,transparent 60%),linear-gradient(180deg,#f2f9fb,#fff);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.pill b{background:var(--teal);color:#fff;border-radius:99px;padding:2px 8px;font-size:9px;display:inline-flex;gap:4px;align-items:center}
+.hero h1{font-size:46px;font-weight:800;margin:18px 0 16px}
+.hero h1 span{color:var(--teal)}
+.hero p.lead{font-size:16px;color:var(--ink);max-width:480px}
+.what{margin-top:18px;border-left:3px solid var(--teal);padding:2px 0 2px 14px;font-size:14px;color:var(--ink);max-width:480px}
+.what strong{color:var(--navy)}
+.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:12px;color:var(--muted);font-weight:500}
+.hero-art{position:relative;min-height:430px;padding-bottom:40px}
+.laptop{background:#13273c;border-radius:14px 14px 4px 4px;padding:10px 10px 12px;box-shadow:0 30px 60px rgba(14,42,67,.25);width:100%}
+.laptop .bar{display:flex;align-items:center;gap:6px;padding:2px 6px 8px}
+.laptop .bar i{width:9px;height:9px;border-radius:50%;display:block}
+.laptop .bar span{font-size:10px;color:#9fb3c6;margin-left:8px}
+.screen{background:#fff;border-radius:8px;padding:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.kpi small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#7d90a2;font-weight:700}
+.kpi b{font-size:20px;color:var(--teal);font-weight:800;line-height:1.2}
+.kpi em{display:block;font-style:normal;font-size:10px;color:var(--muted)}
+.scr-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:8px;margin-top:8px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.panel h4{font-size:11px;color:var(--navy);font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:6px;padding:6px 9px;margin-top:6px;font-size:11px}
+.tag{font-size:9px;font-weight:700;border-radius:99px;padding:2px 8px}
+.t-n{background:#dff3f6;color:#0a7684}.t-r{background:#dcf4e6;color:#1c8a4c}.t-s{background:#fdf0cf;color:#a66c00}
+.advisor{background:var(--navy);color:#fff;border-radius:8px;padding:10px}
+.advisor h4{color:#fff;font-size:11px}
+.advisor p{font-size:10px;color:#b7c6d4;margin-top:6px;line-height:1.5}
+.advisor .chips{margin-top:8px;display:flex;gap:6px}
+.chips span{font-size:9px;border-radius:99px;padding:3px 9px;background:rgba(255,255,255,.14);color:#cfdbe6}
+.chips span:first-child{background:#fff;color:var(--navy);font-weight:700}
+.phone{position:absolute;right:-10px;bottom:-70px;width:140px;background:#0c1c2c;border-radius:24px;padding:7px;box-shadow:0 24px 50px rgba(14,42,67,.35)}
+.phone .s{background:#fff;border-radius:18px;padding:12px 10px;min-height:250px}
+.phone h5{font-size:10px;color:var(--navy);margin-bottom:8px}
+.phone li{display:flex;align-items:center;gap:6px;font-size:9px;padding:4px 0;color:var(--ink);font-weight:600}
+.phone li i{width:8px;height:8px;border-radius:50%;display:block}
+.shape1,.shape2{position:absolute;right:-60px;top:-30px;width:200px;height:120px;transform:skewX(-30deg)}
+.shape1{background:linear-gradient(90deg,var(--teal),#17b0c0);opacity:.9}
+.shape2{right:-110px;top:20px;background:linear-gradient(90deg,#f6a000,#f26b21);opacity:.9;width:150px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;box-shadow:0 4px 14px rgba(14,42,67,.05)}
+.stat b{display:block;font-size:26px;font-weight:800;color:var(--teal)}
+.stat span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* integrations */
+.integ{padding:30px 0;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.integ p{text-align:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7d90a2}
+.chiprow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:13px;font-weight:600;color:var(--ink)}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center}
+.why p{color:var(--muted);margin-top:14px;font-size:15px}
+.why ul{margin-top:20px;display:grid;gap:12px}
+.why li,.check li{display:flex;gap:12px;font-size:14px;color:var(--ink)}
+.ck{width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:none;margin-top:1px}
+.cards4{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 4px 14px rgba(14,42,67,.04)}
+.card .ic{width:42px;height:42px;border-radius:10px;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:21px}
+.card .ic.dark{background:var(--navy);color:#fff}
+.card h3{font-size:15px;font-weight:700;margin-top:14px}
+.card p{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+.card .small{font-size:12px}
+.gov{background:var(--navy);border-color:var(--navy);color:#fff}
+.gov h3{color:#fff}.gov p{color:#b7c6d4}
+.gov .ic{background:rgba(255,255,255,.12);color:#6fe0ee}
+
+/* lifecycle */
+.life{background:var(--bg)}
+.chev{display:flex;margin-top:34px;filter:drop-shadow(0 6px 10px rgba(14,42,67,.12))}
+.chev div{flex:1;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;font-weight:600;font-size:11.5px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);margin-right:-6px;padding:0 8px 0 14px;min-width:0}
+.chev div:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);border-radius:8px 0 0 8px;padding-left:8px}
+.chev div:last-child{margin-right:0;padding-right:8px}
+.chev svg{font-size:20px}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;border-top:4px solid var(--teal)}
+.mod h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--navy)}
+.mod li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink);margin-top:9px}
+.mod li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+
+/* features */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.feat{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.feat .ic{width:44px;height:44px;border-radius:10px;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.feat h3{font-size:15px;font-weight:700}
+.feat p{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.55}
+.alt{background:var(--bg)}
+
+/* analytics */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{background:var(--teal-l);color:var(--teal-d);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700}
+.split .lead{color:var(--muted);margin-top:14px;font-size:15px}
+
+/* advantage band */
+.adv{padding:0;background:linear-gradient(90deg,#dff1f5,#f3fafc);position:relative;overflow:hidden}
+.adv-grid{display:grid;grid-template-columns:.9fr 1.25fr 1.15fr;gap:32px;align-items:center;min-height:250px}
+.adv-art{align-self:stretch;background:linear-gradient(160deg,#0e2a43,#0a6a78 60%,#f6a000);position:relative;min-height:250px;}
+.adv-art svg{position:absolute;inset:auto 0 0 0;width:100%;height:80%}
+.adv h2{font-size:26px}
+.adv p{color:var(--ink);font-size:14px;margin:12px 0 18px}
+.adv-mini{display:grid;grid-template-columns:1fr;gap:20px}
+.adv-mini div{display:flex;gap:10px;font-size:13px}
+.adv-mini svg{font-size:30px;color:var(--teal)}
+.adv-mini b{display:block;color:var(--navy);font-size:15px}
+.adv-mini small{color:var(--muted);font-size:12px}
+.band-dark{background:var(--navy);padding:44px 0;color:#fff}
+.band-dark .wrap{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:center}
+.band-dark h2{color:#fff;font-size:24px;margin:0}
+.band-dark p{color:#9fb3c6;font-size:14px;margin-top:8px}
+.band-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.band-nums b{display:block;font-size:34px;font-weight:800;color:#fff}
+.band-nums span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb3c6;font-weight:700}
+
+/* testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.tcard svg{font-size:26px;color:var(--teal)}
+.tcard blockquote{font-size:14px;color:var(--ink);margin-top:10px;line-height:1.65}
+.tcard figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.tcard figcaption strong{font-size:13px;color:var(--navy)}
+.tcard figcaption span{background:var(--teal-l);color:var(--teal-d);font-size:11px;font-weight:700;border-radius:99px;padding:4px 11px}
+
+/* pricing */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.plan.hl{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-8px);box-shadow:0 20px 40px rgba(14,42,67,.25)}
+.plan.hl h3{color:#fff}
+.plan .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:4px 13px;white-space:nowrap}
+.plan h3{font-size:18px;font-weight:800}
+.plan .tg{font-size:13px;color:var(--muted);margin-top:4px}
+.plan.hl .tg{color:#b7c6d4}
+.price{font-size:30px;font-weight:800;margin-top:22px;color:var(--navy)}
+.plan.hl .price{color:#fff}
+.per{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8ea0b1;font-weight:600}
+.plan ul{margin:22px 0;display:grid;gap:11px;flex:1}
+.plan li{display:flex;gap:10px;font-size:13px;color:var(--ink)}
+.plan.hl li{color:#dfe8f0}
+.plan .btn{justify-content:center;width:100%}
+.plan.hl .btn{background:#fff;color:var(--navy);border-color:#fff}
+.plan:not(.hl) .btn{background:var(--teal);color:#fff}
+
+/* faq */
+.faq{max-width:860px;margin:36px auto 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:15px;font-weight:700;color:var(--navy)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .cv{width:28px;height:28px;border-radius:50%;background:var(--teal-l);color:var(--teal);display:flex;align-items:center;justify-content:center;transition:.2s}
+.faq details[open] .cv{transform:rotate(180deg)}
+.faq p{padding:0 0 20px;font-size:14px;color:var(--muted);line-height:1.75}
+
+/* resources */
+.rcard{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;transition:.2s}
+.rcard:hover{border-color:var(--teal);transform:translateY(-3px);box-shadow:0 10px 24px rgba(14,42,67,.08)}
+.rcard .t{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:700;color:var(--navy);font-size:15px}
+.rcard .t svg{font-size:14px;color:#8ea0b1}
+.rcard p{font-size:13px;color:var(--muted);margin-top:6px}
+
+.vcard{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px;transition:.2s}
+.vcard:hover{border-color:var(--teal);box-shadow:0 10px 24px rgba(14,42,67,.08)}
+.vthumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#0e2a43,#0a8a9a 70%,#f6a000)}
+.vplay{width:62px;height:62px;border-radius:50%;background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.vtext{display:flex;flex-direction:column;gap:6px}
+.vtext b{font-size:20px;color:var(--navy)}
+.vtext span:not(.eyebrow):not(.btn){font-size:14px;color:var(--muted)}
+@media(max-width:700px){.vcard{grid-template-columns:1fr}}
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.about .lead{color:var(--muted);margin-top:14px;font-size:15px}
+.about .cards4{margin-top:26px}
+.why-box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.why-box h3{font-size:17px;font-weight:800}
+.why-box li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink)}
+.why-box li:last-child{border:0}
+.why-box li strong{color:var(--navy)}
+.why-box ul{margin-top:12px}
+.mailnote{display:flex;gap:12px;align-items:center;background:var(--navy);color:#fff;border-radius:12px;padding:16px;margin-top:14px;font-size:14px}
+.mailnote svg{font-size:22px;color:#6fe0ee}
+
+/* contact + final cta */
+.contact{display:flex;justify-content:space-between;align-items:center;gap:30px;background:linear-gradient(100deg,#e6f5f7,#f6fbfc);border:1px solid var(--line);border-radius:16px;padding:40px}
+.contact p{color:var(--muted);margin-top:10px;max-width:560px;font-size:15px}
+.ebadge{display:inline-flex;gap:7px;align-items:center;background:#fff;color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:6px 13px;border:1px solid var(--line)}
+.final{background:linear-gradient(135deg,#0e2a43,#0a5a68);border-radius:22px;padding:54px 40px;text-align:center;color:#fff}
+.final h2{color:#fff;font-size:34px}
+.final h2 span{color:#6fe0ee}
+.final>p{color:#b7c6d4;max-width:520px;margin:12px auto 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 30px;text-align:left}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px}
+.step i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:13px}
+.step b{display:block;margin-top:12px;font-size:14px}
+.step span{display:block;font-size:12px;color:#9fb3c6;margin-top:4px}
+
+/* footer */
+footer{background:#0b1e30;color:#b7c6d4;padding:54px 0 0}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+footer .logo{color:#fff;font-size:26px}
+footer p{font-size:13px;margin-top:14px;max-width:300px;line-height:1.65}
+footer h5{color:#fff;font-size:14px;margin-bottom:14px}
+footer a{display:block;font-size:13px;padding:5px 0}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding:20px 0;display:flex;justify-content:space-between;font-size:12px;color:#8ea0b1;flex-wrap:wrap;gap:8px}
+
+@media(max-width:1060px){
+  nav.links,.nav-cta{display:none}.burger{display:block}
+  .hero-grid,.why,.split,.about{grid-template-columns:1fr}
+  .grid3,.tgrid{grid-template-columns:1fr 1fr}.grid4,.mods,.pgrid,.steps{grid-template-columns:1fr 1fr}
+  .adv-grid{grid-template-columns:1fr}.adv-art{margin-left:0;min-height:180px}
+  .band-dark .wrap{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .hero h1{font-size:34px}
+  .grid3,.grid4,.tgrid,.mods,.pgrid,.steps,.stats,.cards4,.fgrid{grid-template-columns:1fr}
+  .chev{flex-wrap:wrap;gap:6px}.chev div{flex:1 1 30%;margin-right:0;clip-path:none!important;border-radius:8px!important}
+  .contact{flex-direction:column;align-items:flex-start}
+  .phone{display:none}
+  .scr-grid,.kpis{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="workflow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></symbol>
+<symbol id="package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1"/></symbol>
+<symbol id="bar" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5"/><rect x="13" y="7" width="3" height="10"/><rect x="18" y="10" width="2" height="7"/></symbol>
+<symbol id="brain" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></symbol>
+<symbol id="network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M11 7.3L6 16.7M13 7.3l5 9.4M7.5 19h9"/></symbol>
+<symbol id="linechart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+<symbol id="rocket" viewBox="0 0 24 24"><path d="M12 15l-3-3c1-4 4-8 11-9-1 7-5 10-8 12z"/><path d="M9 12H4l3-3h4M12 15v5l3-3v-4M5 19c-1 0-2 1-2 2 1 0 2-1 2-2z"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+<symbol id="quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5H3v8h4M14 21c3 0 7-1 7-8V5h-7v8h4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5 4 4 0 0 1 17 18z"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M2 12l5-4 4 1 4-2 7 5-4 5-3-2-3 3-4-1z"/><path d="M11 9l3 3"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.2A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="bank" viewBox="0 0 24 24"><path d="M3 9l9-6 9 6M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 21h18M3 9h18"/></symbol>
+<symbol id="circheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol>
+</defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="logo" aria-label="Abodix home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,3 37,33 3,33" fill="#f26b21"/><polygon points="20,3 37,33 20,33" fill="#e5322d"/><polygon points="20,3 3,33 20,33" fill="#f5b800"/><polygon points="20,14 29,33 11,33" fill="#0a8a9a"/></svg>
+      abodix
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#home">Home</a><a href="#features">Features</a><a href="#modules">Solutions</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a><a href="#about">About Us</a><a href="#contactus">Contact Us</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="signin" href="/login">Sign in</a>
+      <a class="btn btn-p btn-sm" href="/login">Open Abodix <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+    <button class="burger" aria-label="Toggle menu" onclick="document.getElementById('mob').classList.toggle('open')"><svg class="i"><use href="#menu"/></svg></button>
+  </div>
+  <div class="mobile" id="mob">
+    <a href="#home">Home</a><a href="#features">Features</a><a href="#modules">Solutions</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a><a href="#about">About Us</a><a href="#contactus">Contact Us</a><a href="#faq">FAQ</a>
+    <a href="/login" style="border:0;color:var(--teal)">Sign in</a>
+    <a href="/login" class="btn btn-p" style="margin-top:8px;justify-content:center;color:#fff">Open Abodix</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding-bottom:56px">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block"></span> Abodix Property Operating System <b>Connected <svg class="i" style="font-size:10px"><use href="#sparkle"/></svg></b></span>
+        <h1>Connect the work.<br><span>Clarify the next move.</span><br>Close with confidence.</h1>
+        <p class="lead">The property operating system for teams that need one connected view of intent, relationships, qualification, engagement, scheduling, and close.</p>
+        <div class="what"><strong>What is Abodix?</strong> A connected operating layer for property workflows that brings people, opportunities, documents, decisions, and outcomes into one governed system.</div>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="/login" data-cta="hero">Open Abodix <svg class="i"><use href="#arrow"/></svg></a>
+          <a class="btn btn-o" href="#pricing"><svg class="i"><use href="#play"/></svg> View Plans</a>
+        </div>
+        <p class="hero-note">Role-aware access · Connected workflows · Built for property operations</p>
+      </div>
+      <div class="hero-art">
+        <div class="shape1"></div><div class="shape2"></div>
+        <div class="laptop" style="position:relative;z-index:2">
+          <div class="bar"><i style="background:#f87171"></i><i style="background:#facc15"></i><i style="background:#4ade80"></i><span>abodix — Lifecycle Workbench</span></div>
+          <div class="screen">
+            <div class="kpis">
+              <div class="kpi"><small>Active intent</small><b>128</b><em>+12% this month</em></div>
+              <div class="kpi"><small>Qualified flow</small><b>74%</b><em>Across current pipeline</em></div>
+              <div class="kpi"><small>Next actions</small><b>36</b><em>8 need attention</em></div>
+            </div>
+            <div class="scr-grid">
+              <div class="panel"><h4>Lifecycle flow — next best action</h4>
+                <div class="row"><span>New property requirement</span><span class="tag t-n">New</span></div>
+                <div class="row"><span>Qualified buyer match</span><span class="tag t-r">Ready</span></div>
+                <div class="row"><span>Showing scheduled</span><span class="tag t-s">Scheduled</span></div>
+              </div>
+              <div class="advisor"><h4>AI Advisor</h4><p>Prioritize the qualified opportunity with the strongest fit and earliest next action.</p><div class="chips"><span>Review</span><span>Explain</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="phone" style="z-index:3">
+          <div class="s">
+            <h5>Lifecycle Workbench</h5>
+            <ul>
+              <li><i style="background:var(--c1)"></i>Intent</li>
+              <li><i style="background:var(--c2)"></i>Discover</li>
+              <li><i style="background:var(--c3)"></i>Qualify</li>
+              <li><i style="background:var(--c6)"></i>Close</li>
+            </ul>
+            <div class="kpi" style="margin-top:12px"><small>Next actions</small><b>36</b><em>8 need attention</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>360°</b><span>Operational visibility</span></div>
+      <div class="stat"><b>4</b><span>Lifecycle workspaces</span></div>
+      <div class="stat"><b>24/7</b><span>Workflow clarity</span></div>
+      <div class="stat"><b>1</b><span>Connected operating model</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<div class="integ">
+  <div class="wrap">
+    <p>Connect your property operations across systems and teams.</p>
+    <div class="chiprow">
+      <span class="chip">CRM &amp; ATS</span><span class="chip">ERP systems</span><span class="chip">Property data</span><span class="chip">Messaging</span><span class="chip">Calendar</span><span class="chip">REST APIs</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY / MODULES -->
+<section id="modules">
+  <div class="wrap why">
+    <div>
+      <div class="eyebrow">Solutions</div>
+      <h2>One lifecycle. <span style="color:var(--teal)">Many coordinated decisions.</span></h2>
+      <p>Shared records, canonical statuses, consistent permissions, and a clear next action from intent to close.</p>
+      <ul>
+        <li><span class="ck"><svg class="i"><use href="#check"/></svg></span>A shared model for people, properties, opportunities, and outcomes</li>
+        <li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Role-aware workbenches for every participant</li>
+        <li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Auditable workflows with integrations and structured handoffs</li>
+      </ul>
+      <a class="btn btn-p" href="/login" style="margin-top:24px">Explore Abodix</a>
+    </div>
+    <div class="cards4">
+      <div class="card"><div class="ic"><svg class="i"><use href="#network"/></svg></div><h3>Relationships</h3><p class="small">Parties + graph</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#network"/></svg></div><h3>Workflows</h3><p class="small">State + automation</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#network"/></svg></div><h3>Insights</h3><p class="small">Analytics + AI</p></div>
+      <div class="card gov"><div class="ic"><svg class="i"><use href="#shield"/></svg></div><h3>Governance</h3><p class="small">Roles + audit</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIFECYCLE -->
+<section class="life">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The Abodix Lifecycle</div>
+      <h2>From Intent to Close — Seamlessly</h2>
+      <p>Everything from intent to close, unified, multi-tenant, role-aware, and ready for action.</p>
+    </div>
+    <div class="chev">
+      <div style="background:#0a8a9a"><svg class="i"><use href="#bulb"/></svg>Intent</div>
+      <div style="background:#1f9a8a"><svg class="i"><use href="#compass"/></svg>Discover</div>
+      <div style="background:#3aaa5a"><svg class="i"><use href="#target"/></svg>Match</div>
+      <div style="background:#9bbd1f"><svg class="i"><use href="#user"/></svg>Qualify</div>
+      <div style="background:#f5b800"><svg class="i"><use href="#doc"/></svg>Evaluate</div>
+      <div style="background:#f59a1a"><svg class="i"><use href="#star"/></svg>Shortlist</div>
+      <div style="background:#f26b21"><svg class="i"><use href="#users"/></svg>Engage</div>
+      <div style="background:#ee4a2c"><svg class="i"><use href="#cal"/></svg>Show</div>
+      <div style="background:#e5322d"><svg class="i"><use href="#hand"/></svg>Offer</div>
+      <div style="background:#b02a45"><svg class="i"><use href="#chat"/></svg>Negotiate</div>
+      <div style="background:#7a3a9a"><svg class="i"><use href="#file"/></svg>Transact</div>
+      <div style="background:#5a45b0"><svg class="i"><use href="#bank"/></svg>Finance</div>
+      <div style="background:#2c63c9"><svg class="i"><use href="#shield"/></svg>Insure</div>
+      <div style="background:#0a8a9a"><svg class="i"><use href="#circheck"/></svg>Close</div>
+    </div>
+    <div class="mods">
+      <div class="mod" style="border-top-color:var(--c1)"><h4>Intent</h4><ul><li>Property intent</li><li>Listings</li><li>Requirements</li><li>Financial context</li><li>Documents</li></ul></div>
+      <div class="mod" style="border-top-color:var(--c2)"><h4>Discover</h4><ul><li>Parties</li><li>Organizations</li><li>Enrichment</li><li>Graph relationships</li><li>Matching</li></ul></div>
+      <div class="mod" style="border-top-color:var(--c4)"><h4>Qualify</h4><ul><li>Screening</li><li>Assessments</li><li>Shortlist</li><li>Offers</li><li>Affordability</li></ul></div>
+      <div class="mod" style="border-top-color:var(--c6)"><h4>Close</h4><ul><li>Showings</li><li>Bookings</li><li>Placements</li><li>Invoices</li><li>Analytics</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow"><svg class="i" style="vertical-align:-2px"><use href="#building"/></svg> Platform</div>
+      <h2>One operating model. <span style="color:var(--teal)">Complete context.</span></h2>
+      <p>Everything from intent to close, unified, multi-tenant, role-aware, and ready for action.</p>
+    </div>
+    <div class="grid3">
+      <article class="feat"><div class="ic"><svg class="i"><use href="#workflow"/></svg></div><div><h3>Intent &amp; Intake</h3><p>Capture property intent, requirements, and commercial context in one structured workspace.</p></div></article>
+      <article class="feat"><div class="ic"><svg class="i"><use href="#users"/></svg></div><div><h3>Party &amp; Relationship Intelligence</h3><p>Keep buyers, sellers, agents, vendors, and organizations connected across every workflow.</p></div></article>
+      <article class="feat"><div class="ic"><svg class="i"><use href="#package"/></svg></div><div><h3>Qualification &amp; Shortlist</h3><p>Turn opportunities into qualified, explainable decisions with consistent criteria.</p></div></article>
+      <article class="feat"><div class="ic"><svg class="i"><use href="#zap"/></svg></div><div><h3>Engagement &amp; Campaigns</h3><p>Coordinate email, WhatsApp, SMS, and LinkedIn activity from the operating view.</p></div></article>
+      <article class="feat"><div class="ic"><svg class="i"><use href="#gauge"/></svg></div><div><h3>Show &amp; Schedule</h3><p>Move qualified opportunities through availability, bookings, and next actions without losing context.</p></div></article>
+      <article class="feat"><div class="ic"><svg class="i"><use href="#bar"/></svg></div><div><h3>Close &amp; Analytics</h3><p>Track placements, invoices, lifecycle performance, and outcomes with live reporting.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- INTELLIGENCE -->
+<section class="alt" id="intelligence">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Intelligence</div>
+      <h2>Useful intelligence. <span style="color:var(--teal)">Humans in control.</span></h2>
+      <p>Insights recommend. Workflows coordinate. Review keeps decisions accountable.</p>
+    </div>
+    <div class="grid4">
+      <div class="card"><div class="ic dark"><svg class="i"><use href="#brain"/></svg></div><h3>AI Advisor</h3><p>Context-aware recommendations for the next best action.</p></div>
+      <div class="card"><div class="ic dark"><svg class="i"><use href="#network"/></svg></div><h3>Cognitive Database</h3><p>Connect people, properties, documents, and decisions.</p></div>
+      <div class="card"><div class="ic dark"><svg class="i"><use href="#linechart"/></svg></div><h3>Predictive Workbench</h3><p>Explore scenarios, signals, and outcomes before acting.</p></div>
+      <div class="card"><div class="ic dark"><svg class="i"><use href="#shield"/></svg></div><h3>Governance by Design</h3><p>Permissions, workflows, and audit keep work accountable.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics">
+  <div class="wrap split">
+    <div class="cards4">
+      <div class="card"><div class="ic"><svg class="i"><use href="#activity"/></svg></div><h3>Control Tower</h3><p>Turn activity into coordinated action.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#bar"/></svg></div><h3>Advanced Analytics</h3><p>Turn activity into coordinated action.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#layout"/></svg></div><h3>Workbench Insights</h3><p>Turn activity into coordinated action.</p></div>
+      <div class="card"><div class="ic"><svg class="i"><use href="#workflow"/></svg></div><h3>Plan vs. Actual</h3><p>Turn activity into coordinated action.</p></div>
+    </div>
+    <div>
+      <div class="eyebrow">Analytics</div>
+      <h2>See the operation. <span style="color:var(--teal)">Know what is next.</span></h2>
+      <p class="lead">Live dashboards, lifecycle reporting, workbench insights, and predictive context bring the operation into focus.</p>
+      <div class="tags"><span>Control Tower</span><span>Lifecycle Analytics</span><span>Source Quality</span><span>Conversion</span><span>Forecasting</span><span>Root Cause</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGE BAND -->
+<section class="adv">
+  <div class="wrap adv-grid">
+    <div class="adv-art" aria-hidden="true">
+      <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMax slice"><rect x="60" y="70" width="150" height="130" fill="#0b1e30" opacity=".85"/><rect x="170" y="40" width="90" height="160" fill="#13324d" opacity=".9"/><g fill="#ffd77a"><rect x="76" y="86" width="22" height="26"/><rect x="108" y="86" width="22" height="26"/><rect x="140" y="86" width="22" height="26"/><rect x="76" y="126" width="22" height="26"/><rect x="108" y="126" width="22" height="26"/><rect x="186" y="58" width="18" height="22"/><rect x="214" y="58" width="18" height="22"/><rect x="186" y="96" width="18" height="22"/><rect x="214" y="96" width="18" height="22"/></g></svg>
+    </div>
+    <div style="padding:34px 0">
+      <div class="eyebrow">The Abodix Advantage</div>
+      <h2>Built for measurable movement</h2>
+      <p>Connect the work, reduce blind spots, and give every handoff a visible owner.</p>
+      <a class="btn btn-p btn-sm" href="/login">Open Abodix <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="adv-mini">
+      <div><svg class="i"><use href="#workflow"/></svg><span><b>1</b><small>Operating model</small></span></div>
+      <div><svg class="i"><use href="#layout"/></svg><span><b>4</b><small>Lifecycle stages</small></span></div>
+      <div><svg class="i"><use href="#activity"/></svg><span><b>24/7</b><small>Operational view</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>Designed for operators</h2>
+      <p>A shared system for teams that need momentum through every handoff.</p>
+    </div>
+    <div class="tgrid">
+      <figure class="tcard"><svg class="i"><use href="#quote"/></svg><blockquote>"Abodix gives every team the same operating picture, from first intent through close."</blockquote><figcaption><strong>Operations Leader</strong><span>One shared view</span></figcaption></figure>
+      <figure class="tcard"><svg class="i"><use href="#quote"/></svg><blockquote>"The lifecycle workbench makes handoffs visible instead of leaving them buried in messages."</blockquote><figcaption><strong>Portfolio Manager</strong><span>Clearer handoffs</span></figcaption></figure>
+      <figure class="tcard"><svg class="i"><use href="#quote"/></svg><blockquote>"We can move from a relationship to a decision without rebuilding context at every stage."</blockquote><figcaption><strong>Growth Director</strong><span>Faster decisions</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Pricing</div>
+      <h2>Flexible, <span style="color:var(--teal)">scalable plans</span></h2>
+      <p>Start with the operating foundation and expand into deeper workflows, governance, and intelligence.</p>
+    </div>
+    <div class="pgrid">
+      <div class="plan"><h3>Starter</h3><p class="tg">Core property operations</p>
+        <div class="price">—</div><div class="per">per workspace per month</div>
+        <ul><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Intent and relationship workspaces</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Core lifecycle workbenches</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Tenant-aware access and roles</li></ul>
+        <a class="btn" href="/signup">Get Started <svg class="i"><use href="#arrow"/></svg></a></div>
+      <div class="plan hl"><span class="badge">Most popular</span><h3>Professional</h3><p class="tg">Connected team workflows</p>
+        <div class="price">—</div><div class="per">per workspace per month</div>
+        <ul><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Everything in Starter</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Qualification and engagement workflows</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Scheduling, close, and invoice visibility</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Operational analytics</li></ul>
+        <a class="btn" href="/signup">Get Started <svg class="i"><use href="#arrow"/></svg></a></div>
+      <div class="plan"><h3>Enterprise</h3><p class="tg">Governed multi-team operations</p>
+        <div class="price">Custom</div><div class="per">per workspace per month</div>
+        <ul><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Everything in Operations</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Advanced workflow orchestration</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Integration and data governance</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Multi-tenant operating controls</li></ul>
+        <a class="btn" href="/login">Contact Us <svg class="i"><use href="#arrow"/></svg></a></div>
+      <div class="plan"><h3>Autonomous</h3><p class="tg">Decision support at scale</p>
+        <div class="price">Custom</div><div class="per">per workspace per month</div>
+        <ul><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>AI advisor and predictive workbenches</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Cognitive relationship context</li><li><span class="ck"><svg class="i"><use href="#check"/></svg></span>Scenario and performance insights</li></ul>
+        <a class="btn" href="/login">Contact Us <svg class="i"><use href="#arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently asked questions</h2>
+      <p>Clear answers about the Abodix operating model.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>What is Abodix?<span class="cv"><svg class="i"><use href="#chev"/></svg></span></summary><p>Abodix is a property operating system that connects intent, discovery, qualification, engagement, scheduling, and close in one role-aware operating model.</p></details>
+      <details><summary>Who is Abodix built for?<span class="cv"><svg class="i"><use href="#chev"/></svg></span></summary><p>Abodix supports property teams, agents, buyers, sellers, vendors, and operators who need a shared view of opportunities, relationships, workflows, and outcomes.</p></details>
+      <details><summary>Can Abodix work with existing systems?<span class="cv"><svg class="i"><use href="#chev"/></svg></span></summary><p>Yes. Abodix is designed around APIs, integrations, workflow orchestration, and structured master data so teams can connect existing systems without losing operational context.</p></details>
+      <details><summary>Does Abodix use AI autonomously?<span class="cv"><svg class="i"><use href="#chev"/></svg></span></summary><p>AI is assistive by design. Abodix can surface recommendations and insights while permissions, workflows, and human review keep decisions accountable.</p></details>
+      <details><summary>How does access and security work?<span class="cv"><svg class="i"><use href="#chev"/></svg></span></summary><p>Tenant-aware JWT authentication, role and permission controls, audit capabilities, and workflow boundaries protect operational data across the platform.</p></details>
+      <details><summary>How do I get started?<span class="cv"><svg class="i"><use href="#chev"/></svg></span></summary><p>Use the sign-in entry point to access the current Abodix environment, or contact the team to discuss the right operating model for your property workflow.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="eyebrow">Resources</div>
+      <h2>Resources &amp; documentation</h2>
+      <p>Understand the platform, data model, configuration, and operating approach.</p>
+    </div>
+    <div class="grid3">
+      <a class="rcard" href="/docs/SETUP.md"><div class="card" style="padding:0;border:0;box-shadow:none"><div class="ic dark"><svg class="i"><use href="#book"/></svg></div></div><div class="t">Setup Guide <svg class="i"><use href="#ext"/></svg></div><p>Environment, database, and first-run guidance.</p></a>
+      <a class="rcard" href="/docs/DEVELOPMENT.md"><div class="card" style="padding:0;border:0;box-shadow:none"><div class="ic dark"><svg class="i"><use href="#code"/></svg></div></div><div class="t">Development Guide <svg class="i"><use href="#ext"/></svg></div><p>Architecture, conventions, testing, and contribution flow.</p></a>
+      <a class="rcard" href="/docs/DATABASE.md"><div class="card" style="padding:0;border:0;box-shadow:none"><div class="ic dark"><svg class="i"><use href="#db"/></svg></div></div><div class="t">Data Model <svg class="i"><use href="#ext"/></svg></div><p>Entities and lifecycle tables behind Abodix.</p></a>
+      <a class="rcard" href="/docs/IMPLEMENTATION.md"><div class="card" style="padding:0;border:0;box-shadow:none"><div class="ic dark"><svg class="i"><use href="#workflow"/></svg></div></div><div class="t">Implementation Guide <svg class="i"><use href="#ext"/></svg></div><p>How workflows, modules, and stages fit together.</p></a>
+      <a class="rcard" href="/docs/CONFIGURATION.md"><div class="card" style="padding:0;border:0;box-shadow:none"><div class="ic dark"><svg class="i"><use href="#shield"/></svg></div></div><div class="t">Configuration <svg class="i"><use href="#ext"/></svg></div><p>Authentication, environments, integrations, and security.</p></a>
+      <a class="rcard" href="/docs/DEPLOYMENT.md"><div class="card" style="padding:0;border:0;box-shadow:none"><div class="ic dark"><svg class="i"><use href="#rocket"/></svg></div></div><div class="t">Deployment <svg class="i"><use href="#ext"/></svg></div><p>Production deployment and operational checks.</p></a>
+    </div>
+    <a class="vcard" href="#" aria-label="Watch the Abodix introduction video" onclick="event.preventDefault()">
+      <span class="vthumb"><span class="vplay"><svg class="i"><use href="#play"/></svg></span></span>
+      <span class="vtext"><span class="eyebrow">Introduction video</span><b>Introduction to Abodix</b><span>A short walkthrough of the Abodix Property Operating System — from intent to close.</span><span class="btn btn-p btn-sm" style="align-self:flex-start;margin-top:6px"><svg class="i"><use href="#play"/></svg> Watch video</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="alt" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">About Us</div>
+      <h2>About <span style="color:var(--teal)">Abodix</span></h2>
+      <p class="lead">Abodix helps property teams move from disconnected activity to a connected operating rhythm, with the context and governance needed to make better decisions.</p>
+      <div class="cards4">
+        <div class="card"><div class="ic"><svg class="i"><use href="#target"/></svg></div><h3>Mission</h3><p>Make property operations connected, visible, and easier to act on.</p></div>
+        <div class="card"><div class="ic"><svg class="i"><use href="#trend"/></svg></div><h3>Outcomes</h3><p>Improve decision velocity, handoffs, and measurable results.</p></div>
+        <div class="card"><div class="ic"><svg class="i"><use href="#users"/></svg></div><h3>Built for teams</h3><p>Give each role the context, permissions, and next action it needs.</p></div>
+        <div class="card"><div class="ic"><svg class="i"><use href="#rocket"/></svg></div><h3>Scales with you</h3><p>Grow from a focused operation to governed multi-tenant workflows.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="why-box">
+        <h3>Why teams choose Abodix</h3>
+        <ul>
+          <li><span>Connected lifecycle</span><strong>Intent → close</strong></li>
+          <li><span>Operational context</span><strong>One view</strong></li>
+          <li><span>Role-aware access</span><strong>Built in</strong></li>
+          <li><span>Workflow visibility</span><strong>End to end</strong></li>
+          <li><span>Multi-tenant scale</span><strong>Ready</strong></li>
+        </ul>
+      </div>
+      <div class="mailnote"><svg class="i"><use href="#mail"/></svg><p>Bring your operation into focus with Abodix.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contactus" style="padding-bottom:24px">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <span class="ebadge"><svg class="i"><use href="#mail"/></svg> Contact</span>
+        <h2 style="margin-top:14px">Let’s connect your operation.</h2>
+        <p>Talk with the Abodix team about your property workflows, enterprise needs, or the right place to get started.</p>
+      </div>
+      <a class="btn btn-p" href="mailto:sales@abodix.com?subject=Abodix%20inquiry" style="white-space:nowrap"><svg class="i"><use href="#mail"/></svg> Contact the team <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="final">
+      <h2>Make the next move <span>visible.</span></h2>
+      <p>Bring intent, relationships, workflows, and outcomes into one operating view.</p>
+      <div class="steps">
+        <div class="step"><i>1</i><b>Sign In</b><span>A clear, governed step in the operating rhythm.</span></div>
+        <div class="step"><i>2</i><b>Configure Your Operation</b><span>A clear, governed step in the operating rhythm.</span></div>
+        <div class="step"><i>3</i><b>Connect Your Work</b><span>A clear, governed step in the operating rhythm.</span></div>
+        <div class="step"><i>4</i><b>Decide and Close</b><span>A clear, governed step in the operating rhythm.</span></div>
+      </div>
+      <a class="btn btn-w" href="/login">Open Abodix <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#home" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:32px;height:32px"><polygon points="20,3 37,33 3,33" fill="#f26b21"/><polygon points="20,3 37,33 20,33" fill="#e5322d"/><polygon points="20,3 3,33 20,33" fill="#f5b800"/><polygon points="20,14 29,33 11,33" fill="#0a8a9a"/></svg>abodix</a>
+        <p>Abodix Property Operating System for connected property operations.</p>
+        <p style="margin-top:10px;font-size:12px;color:#8ea0b1">© <span id="yr">2026</span> Abodix. All rights reserved.</p>
+      </div>
+      <div><h5>Platform</h5><a href="#features">Features</a><a href="#modules">Modules</a><a href="#analytics">Analytics</a></div>
+      <div><h5>Company</h5><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+      <div><h5>Legal</h5><a href="/privacy-policy">Privacy</a><a href="/terms">Terms</a><a href="/data-deletion">Data Deletion</a><a href="/sitemap.xml">Sitemap</a></div>
+    </div>
+    <div class="fbot"><span>Built for property teams that move at scale.</span></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
