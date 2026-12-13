@@ -17,23 +17,23 @@
   --amber:#d97706;
   --rose:#e11d48;
   --green:#059669;
-  --body:#374151;
-  --muted:#6b7280;
+  --body:#475569;
+  --muted:#64748B;
   --faint:#9ca3af;
-  --line:#e5e7eb;
+  --line:#E2E8F0;
   --line2:#f3f4f6;
-  --bg:#f9fafb;
+  --bg:#F5F7FA;
   --white:#ffffff;
   --card:rgba(255,255,255,1);
   --sh-sm:0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
   --sh-md:0 4px 16px rgba(15,22,40,.08), 0 1px 4px rgba(15,22,40,.04);
   --sh-lg:0 12px 40px rgba(15,22,40,.12), 0 4px 12px rgba(15,22,40,.06);
   --sh-xl:0 24px 64px rgba(15,22,40,.16), 0 8px 24px rgba(15,22,40,.08);
-  --display:'Bricolage Grotesque', system-ui, sans-serif;
+  --display:'Plus Jakarta Sans','Inter',sans-serif;
   --text:'Inter', system-ui, sans-serif;
   font-family:var(--text);
-  font-size:16px;
-  line-height:1.65;
+  font-size:var(--font-size-body);
+  line-height:var(--line-height-body);
   color:var(--body);
   background:var(--white);
   margin:0;
@@ -78,7 +78,7 @@
 .lp-home .lp-sh{margin-bottom:48px}
 .lp-home .lp-sh h2{
   font-family:var(--display);
-  font-size:clamp(2rem,3.5vw,2.75rem);
+  font-size:var(--font-size-section);
   font-weight:800;line-height:1.1;
   letter-spacing:-.04em;color:var(--ink);
   margin-bottom:14px;
@@ -123,7 +123,7 @@
 }
 .lp-home .lp-hero h1{
   font-family:var(--display);
-  font-size:clamp(3rem,6vw,5rem);
+  font-size:var(--font-size-hero);
   font-weight:800;line-height:1.02;
   letter-spacing:-.05em;color:var(--ink);margin-bottom:22px;
 }
@@ -200,7 +200,7 @@
   width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
   font-size:1.2rem;margin-bottom:16px;background:#eef2ff;
 }
-.lp-home .lp-sk h3{font-family:var(--display);font-size:.98rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.lp-home .lp-sk h3{font-family:var(--display);font-size:var(--font-size-card);font-weight:700;color:var(--ink);margin-bottom:8px}
 .lp-home .lp-sk p{font-size:.865rem;color:var(--muted);line-height:1.68;margin-bottom:16px}
 .lp-home .lp-depth{display:grid;gap:9px;margin-bottom:14px}
 .lp-home .lp-dep-item{font-size:.77rem}
@@ -242,7 +242,7 @@
 .lp-home .lp-plabel.lp-gads{color:#166534;background:#f0fdf4;border:1px solid #bbf7d0}
 .lp-home .lp-plabel.lp-seo{color:#6d28d9;background:#f5f3ff;border:1px solid #ddd6fe}
 .lp-home .lp-plabel.lp-multi{color:#92400e;background:#fffbeb;border:1px solid #fde68a}
-.lp-home .lp-proj-head h3{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.lp-home .lp-proj-head h3{font-family:var(--display);font-size:var(--font-size-card);font-weight:700;color:var(--ink);margin-bottom:4px}
 .lp-home .lp-proj-head .lp-org{font-size:.8rem;color:var(--muted)}
 .lp-home .lp-proj-body{padding:22px 26px;flex:1;display:flex;flex-direction:column;gap:14px}
 .lp-home .lp-proj-body > p{font-size:.875rem;color:var(--body);line-height:1.7}
@@ -268,7 +268,7 @@
   content:'';position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;
   background:#fff;border:2.5px solid var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.12);
 }
-.lp-home .lp-tl-role{font-family:var(--display);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:2px}
+.lp-home .lp-tl-role{font-family:var(--display);font-size:var(--font-size-card);font-weight:700;color:var(--ink);margin-bottom:2px}
 .lp-home .lp-tl-co{font-size:.845rem;color:var(--muted);margin-bottom:12px}
 .lp-home .lp-tl-co strong{color:var(--body);font-weight:600}
 .lp-home .lp-tl-desc{font-size:.875rem;color:var(--body);line-height:1.7;margin-bottom:12px}
@@ -291,7 +291,7 @@
 .lp-home .lp-ps span{font-size:.8rem;color:var(--muted);line-height:1.45}
 .lp-home .lp-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .lp-home .lp-chart-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
-.lp-home .lp-chart-card h3{font-family:var(--display);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.lp-home .lp-chart-card h3{font-family:var(--display);font-size:var(--font-size-card);font-weight:700;color:var(--ink);margin-bottom:4px}
 .lp-home .lp-chart-card .lp-sub{font-size:.78rem;color:var(--muted);margin-bottom:20px}
 .lp-home .lp-bar-row{display:grid;grid-template-columns:135px 1fr 52px;align-items:center;gap:12px;margin-bottom:12px;font-size:.84rem}
 .lp-home .lp-bar-label{color:var(--body)}
@@ -303,7 +303,7 @@
   background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;
   display:flex;flex-direction:column;gap:16px;
 }
-.lp-home .lp-workflow-card h3{font-family:var(--display);font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:0}
+.lp-home .lp-workflow-card h3{font-family:var(--display);font-size:var(--font-size-card);font-weight:700;color:var(--ink);margin-bottom:0}
 .lp-home .lp-workflow-card .lp-sub{font-size:.78rem;color:var(--muted)}
 
 /* Certifications ---------------------------------------------------------- */
@@ -366,7 +366,7 @@
   font-family:var(--display);font-size:2.8rem;font-weight:800;color:var(--line);
   line-height:1;letter-spacing:-.05em;margin-bottom:14px;
 }
-.lp-home .lp-ap h4{font-family:var(--display);font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.lp-home .lp-ap h4{font-family:var(--display);font-size:var(--font-size-card);font-weight:700;color:var(--ink);margin-bottom:8px}
 .lp-home .lp-ap p{font-size:.85rem;color:var(--muted);line-height:1.65}
 
 /* Soft skills ------------------------------------------------------------- */
@@ -467,7 +467,7 @@
   .lp-home section{padding:64px 0}
   .lp-home .lp-wrap{width:calc(100% - 32px)}
   .lp-home .lp-hero{padding:80px 0 64px}
-  .lp-home .lp-hero h1{font-size:clamp(2.75rem,12vw,3.8rem)}
+  .lp-home .lp-hero h1{font-size:var(--font-size-hero)}
   .lp-home .lp-stat-strip{grid-template-columns:1fr 1fr}
   .lp-home .lp-skill-grid{grid-template-columns:1fr}
   .lp-home .lp-proj-grid{grid-template-columns:1fr}

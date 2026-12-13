@@ -9,7 +9,7 @@
   --zn-shadow:0 18px 48px rgba(11,31,58,.09);
   color:var(--zn-ink);
   background:#fff;
-  font-family:Inter,"DM Sans",system-ui,sans-serif;
+  font-family:Inter,system-ui,sans-serif;
 }
 .zn-main :where(h1,h2,h3,h4){color:var(--zn-navy);font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 .zn-main :where(a,button):focus-visible{outline:3px solid #93C5FD;outline-offset:3px}
